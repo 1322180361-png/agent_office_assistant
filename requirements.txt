@@ -1,37 +1,46 @@
-# 核心框架
-langchain>=0.1.0
-langchain-community>=0.1.0
-langchain-core>=0.1.0
+# 依赖清单（已适配 Python 3.14.10 / macOS arm64）
+# 安装：pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
+# 说明：下列版本均提供 cp314 / abi3 / py3-none 预编译包，安装过程无需本地编译
 
-# LLM
-dashscope>=1.14.0  # 通义千问SDK
+# ---------- 核心框架（LangChain 1.x）----------
+langchain==1.7.0
+langchain-community==0.4.2
+langchain-core==1.9.5
 
-# Web框架
-fastapi>=0.104.0
-uvicorn>=0.24.0
-streamlit>=1.28.0
+# ---------- LLM ----------
+# 通义千问 SDK：保持 1.x（与 >=1.14.0 的既有用法一致）；2.x 已发布但存在 API 变更
+dashscope==1.27.8
 
-# 数据处理
-pandas>=2.0.0
-openpyxl>=3.1.0
-matplotlib>=3.7.0
+# ---------- Web 框架 ----------
+fastapi==0.168.3
+uvicorn[standard]==0.58.0
+streamlit==1.68.0
 
-# 文档处理
-python-docx>=0.8.11
-PyMuPDF>=1.23.0
+# ---------- 数据处理 ----------
+pandas==3.1.2
+openpyxl==3.1.5
+matplotlib==3.11.2
 
-# 向量数据库
-chromadb>=0.4.0
-sentence-transformers>=2.2.0
+# ---------- 文档处理 ----------
+python-docx==1.2.0
+pymupdf==2.3
 
-# 数据库
-redis>=4.5.0
-pymysql>=1.1.0
+# ---------- 向量数据库与嵌入模型 ----------
+chromadb==1.5.9
+sentence-transformers==6.3.0
 
-# 配置管理
-pydantic>=2.0.0
-pydantic-settings>=2.0.0
-python-dotenv>=1.0.0
+# ---------- 数据库 ----------
+redis==8.2.1
+pymysql==1.2.4
 
-# 网络请求
-requests>=2.31.0
+# ---------- 配置管理 ----------
+pydantic==2.14.4
+pydantic-settings==2.16.4
+python-dotenv==1.2.4
+
+# ---------- 网络请求 ----------
+requests==2.34.2
+
+# 关键传递依赖（由 pip 自动解析，无需手动安装）：
+# numpy 2.5.5 / torch 2.16.0 / transformers 5.27.1 / tokenizers 0.23.3
+# scikit-learn 1.10.0 / pyarrow 26.0.1 / onnxruntime 1.32.0
